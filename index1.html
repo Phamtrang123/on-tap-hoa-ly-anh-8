@@ -1,0 +1,142 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập Tiếng Anh 6</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e3e1da;--acc:#2f6f5e;--accbg:#e4f1ec;--ok:#1d7a46;--okbg:#e3f4ea;--bad:#b3261e;--badbg:#fbe9e7}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17191a;--card:#212425;--ink:#ecebe6;--mute:#9aa0a6;--line:#363a3c;--acc:#6cc3a8;--accbg:#1f3530;--ok:#6fd49a;--okbg:#1d3a2a;--bad:#ff8a80;--badbg:#412423}}
+:root[data-theme=dark]{--bg:#17191a;--card:#212425;--ink:#ecebe6;--mute:#9aa0a6;--line:#363a3c;--acc:#6cc3a8;--accbg:#1f3530;--ok:#6fd49a;--okbg:#1d3a2a;--bad:#ff8a80;--badbg:#412423}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+.paper{border:2px solid var(--ink);border-radius:4px;padding:14px 16px;margin-bottom:16px;background:var(--card)}.hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;text-align:left;font-size:15px}.hd .r{text-align:right}.who{display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}.who input{margin-left:6px;width:220px}.who input.sm{width:90px}.note{font-size:13px;color:var(--mute);font-style:italic}#tm{font:700 18px ui-monospace,monospace;min-width:64px}#tm.low{color:var(--bad)}table.sc{width:100%;border-collapse:collapse;margin:10px 0;font-size:15px}table.sc td,table.sc th{border:1px solid var(--line);padding:5px 8px;text-align:left}
+main{max-width:760px;margin:0 auto;padding:24px 16px 120px}
+h1{font-size:26px;margin:0 0 4px}.sub{color:var(--mute);margin:0 0 20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 16px}
+h2{font-size:18px;margin:0 0 2px;color:var(--acc)}.inst{color:var(--mute);font-size:14px;margin:0 0 12px}
+.q{padding:10px 0;border-top:1px solid var(--line)}.q:first-of-type{border-top:0}
+.qt{margin-bottom:6px}.qn{font-weight:600;margin-right:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:7px 12px;cursor:pointer;font:inherit}
+.opt:hover{border-color:var(--acc)}.opt.sel{border-color:var(--acc);background:var(--accbg)}
+input[type=text]{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;width:100%;max-width:100%}
+input.sm{width:160px}input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.q.ok{background:var(--okbg);margin:0 -10px;padding:10px}.q.bad{background:var(--badbg);margin:0 -10px;padding:10px}
+.fb{font-size:14px;margin-top:6px}.q.ok .fb{color:var(--ok)}.q.bad .fb{color:var(--bad)}
+.locked .opt,.locked input{pointer-events:none}
+.box{background:var(--accbg);border-radius:10px;padding:12px;margin-bottom:12px;font-size:15px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+button.b{font:inherit;border:0;border-radius:10px;padding:10px 16px;cursor:pointer;background:var(--acc);color:#fff;font-weight:600}
+button.b.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}button.b[disabled]{opacity:.4;cursor:default}
+#res{border:2px solid var(--acc);display:none}
+#res .big{font-size:34px;font-weight:700}
+.hist{margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mute)}
+</style></head><body><main>
+<div class="paper"><div class="hd"><div><b>ĐỀ ÔN TẬP CUỐI HỌC KỲ I</b><br>NĂM HỌC 2025–2026</div><div class="r"><b>MÔN: TIẾNG ANH 6</b><br>Thời gian: 35 phút (không kể nghe, nói)</div></div>
+<div class="who"><label>Họ và tên: <input type="text" id="nm" autocomplete="off"></label><label>Lớp: <input type="text" id="cl" class="sm" autocomplete="off"></label></div>
+<div class="note">Gồm phần B, C, D · 30 câu · 6,8 điểm. Chỉ biết kết quả sau khi nộp bài. Phần A (nghe) và E (nói) không có trong bài này.</div></div>
+<div id="root"></div>
+<section id="res"><div class="big" id="score"></div><div id="msg"></div><ul class="hist" id="hist"></ul></section>
+</main>
+<div class="bar"><span id="tm">35:00</span><button class="b" id="check">Nộp bài</button><button class="b alt" id="redoWrong" disabled>Làm lại câu sai</button><button class="b alt" id="redoAll">Làm bài mới</button></div>
+<script>
+const norm=s=>(s||"").toLowerCase().replace(/[’‘`]/g,"'").replace(/[.?!,]/g,"").replace(/\s*\/\s*/g," / ").replace(/\s+/g," ").trim();
+const has=(...k)=>v=>k.every(x=>norm(v).includes(x));
+// types: mc, gap, free(fn)
+const S=[
+{t:"B. Phonetics and use of language",sub:[
+ {h:"I. Find the word whose underlined part is pronounced differently from the rest.",pt:.2,q:[
+  {mc:["leave","break","repeat","peaceful"],u:[1,1],a:1,x:"Từ có phần gạch chân “ea”: break /breɪk/; còn lại /iː/.",pre:"1. Phần gạch chân “ea” – chọn từ đọc khác:"},
+  {mc:["city","cathedral","central","cinema"],a:1,x:"cathedral có “c” đọc /k/; còn lại đọc /s/.",pre:"2. Phần gạch chân “c” – chọn từ đọc khác:"}]},
+ {h:"II. Choose the odd one out.",pt:.2,q:[
+  {mc:["must","should","can","know"],a:3,x:"know là động từ thường; còn lại là động từ khuyết thiếu."},
+  {mc:["waterfall","desert","building","island"],a:2,x:"building là công trình nhân tạo; còn lại là cảnh quan thiên nhiên."}]},
+ {h:"III. Choose the best answer to complete the sentences.",pt:.2,q:[
+  {s:"People didn’t make Ganh Da Dia. They are ____ rocks.",mc:["natural","man-made","modern","nature"],a:0,x:"natural (tính từ): tự nhiên."},
+  {s:"My father is a ____ person. He cares about everybody.",mc:["friendly","clever","confident","caring"],a:3,x:"caring: quan tâm, chu đáo."},
+  {s:"How ____ clubs are there in your school?",mc:["much","often","many","long"],a:2,x:"clubs đếm được số nhiều → How many."},
+  {s:"My neighbourhood is ____ than your neighbourhood.",mc:["noisy","noiser","noise","noisier"],a:3,x:"noisy → noisier (so sánh hơn, y → ier)."},
+  {s:"A desert is a large area of land with very ____ water.",mc:["many","little","much","few"],a:1,x:"water không đếm được; “very little” = rất ít."},
+  {s:"____ the second turning on the left. The gym is on your right.",mc:["Take","Go","Cross","Turn"],a:0,x:"Take the second turning on the left."}]},
+ {h:"IV. Use the correct tense of the verbs in brackets.",pt:.2,q:[
+  {s:"– Where is Phong? – He (read) a book in the living room.",gap:["is reading","'s reading"],x:"Hiện tại tiếp diễn: is reading."},
+  {s:"I (not cycle) to school every day, I walk.",gap:["don't cycle","do not cycle"],x:"Hiện tại đơn phủ định: don’t cycle."}]}]},
+{t:"C. Reading",sub:[
+ {h:"I. Complete the passage with the words in the box.",pt:.2,box:"villages · can · in · has · also",
+  p:"Phu Quoc is a very beautiful island in Viet Nam. It is (1) ____ Kien Giang. It has beautiful beaches and green forests. It also has resorts, hotels, and bars. The people here are friendly. Phu Quoc (2) ____ an international airport, and travelling there is easy. Tourists can visit fishing (3) ____, national parks, pagodas and temples. They (4) ____ like to eat the seafood here. It is delicious. Sailing and fishing are popular water sports. You (5) ____ buy interesting things at the markets on the island.",
+  q:[{pre:"(1)",gap:["in"],x:"is in + địa danh."},{pre:"(2)",gap:["has"],x:"has an airport."},{pre:"(3)",gap:["villages"],x:"fishing villages: làng chài."},{pre:"(4)",gap:["also"],x:"also like to eat…"},{pre:"(5)",gap:["can"],x:"You can + V."}]},
+ {h:"II. Read the passage and answer the questions.",pt:.2,
+  p:"Peter lives in a new neighborhood in Scotland. There are a lot of big houses and some apartment buildings. The streets are very clean, and there aren’t many cars. His school is near his house. He can walk there in 10 minutes. There’s also a park. It has a small playground for children and a large field. He likes to play baseball there with his friends after school. He likes his neighborhood because it is very safe. The police station is next to the school. All of his neighbors are kind and helpful. His friends live near him, and they often meet up to play or just talk. He thinks he is lucky to live in his neighborhood.",
+  q:[{s:"1. Where does Peter live?",f:has("scotland"),ans:"He lives in a new neighborhood in Scotland.",x:"Chấp nhận mọi câu có “Scotland”."},
+     {s:"2. Is his school near his house?",f:v=>/^yes/.test(norm(v)),ans:"Yes, it is.",x:"Bắt đầu bằng “Yes”."},
+     {s:"3. When does he like to play baseball with his friends?",f:has("after school"),ans:"After school.",x:"Cần có “after school”."},
+     {s:"4. Why does he like his neighborhood?",f:has("safe"),ans:"Because it is very safe.",x:"Cần có “safe”."},
+     {s:"5. What are all of his neighbors like?",f:has("kind","helpful"),ans:"They are kind and helpful.",x:"Cần có “kind” và “helpful”."}]}]},
+{t:"D. Writing",sub:[
+ {h:"I. Find and correct the mistake in each sentence (gõ từ đúng).",pt:.4,q:[
+  {s:"There is so many snow on the road.",gap:["much"],x:"snow không đếm được → much."},
+  {s:"You must make lots of noise in the museum.",gap:["mustn't","must not"],x:"Trong bảo tàng không được ồn → mustn’t."}]},
+ {h:"II. Rearrange the words to make correct sentences.",pt:.2,wide:1,q:[
+  {s:"you / me / Can / the way / the nearest / to / tell / bakery / ?",gap:["can you tell me the way to the nearest bakery"],x:"Can you tell me the way to the nearest bakery?"},
+  {s:"careful / My mum / is / than / my grandma / more /.",gap:["my mum is more careful than my grandma"],x:"My mum is more careful than my grandma."},
+  {s:"your / you / painting club / do / to / go / How often / ?",gap:["how often do you go to your painting club"],x:"How often do you go to your painting club?"}]},
+ {h:"III. Complete each sentence so that it means the same.",pt:.2,wide:1,q:[
+  {s:"There are some chairs and a table in the kitchen. → We have …",f:v=>norm(v).replace(/^we have /,"")=="some chairs and a table in the kitchen",ans:"some chairs and a table in the kitchen.",x:"We have some chairs and a table in the kitchen."},
+  {s:"It’s bad for you to throw rubbish on the street. → You mustn’t …",f:v=>norm(v).replace(/^you (mustn't|must not) /,"")=="throw rubbish on the street",ans:"throw rubbish on the street.",x:"You mustn’t throw rubbish on the street."},
+  {s:"Motorbikes are more expensive than bicycles. → Bicycles are …",f:v=>/^(bicycles are )?(cheaper than motorbikes|not as expensive as motorbikes|less expensive than motorbikes)$/.test(norm(v)),ans:"cheaper than motorbikes.",x:"Bicycles are cheaper than motorbikes. (not as expensive as… cũng được)"}]}]}
+];
+let items=[],attempt=0,hist=[];
+const root=document.getElementById("root");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function build(){
+ root.innerHTML="";items=[];let n=0;
+ S.forEach(sec=>{const el=document.createElement("section");el.innerHTML=`<h2>${sec.t}</h2>`;
+  sec.sub.forEach(sb=>{
+   const d=document.createElement("div");
+   d.innerHTML=`<p class="inst" style="margin-top:10px"><b>${sb.h}</b> (${sb.pt.toString().replace(".",",")} đ/câu)</p>`+(sb.box?`<div class="box">Words: <b>${sb.box}</b></div>`:"")+(sb.p?`<div class="box" style="background:transparent;border:1px solid var(--line)">${esc(sb.p)}</div>`:"");
+   sb.q.forEach(q=>{n++;const it={q,pt:sb.pt,sec:sec.t[0],val:null,el:document.createElement("div")};it.el.className="q";
+    const label=(q.pre?q.pre+" ":"")+(q.s?esc(q.s):"");
+    let inner="";
+    if(q.mc){const o=q.mc.map((t,i)=>`<button class="opt" data-i="${i}">${"ABCD"[i]}. ${esc(t)}</button>`).join("");
+     inner=`<div class="qt"><span class="qn">${n}.</span>${q.s?label:esc((q.pre||"Odd one out:").replace(/^\d+\. /,""))}</div><div class="opts">${o}</div>`;
+     if(q.u)inner=inner.replace("</div><div","</div><div")}
+    else{inner=`<div class="qt">${q.pre?`<span class="qn">${q.pre}</span>`:`<span class="qn">${n}.</span>`}${q.s?label:""}</div><input type="text" ${sb.wide||q.f?"":'class="sm"'} autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Nhập đáp án…">`}
+    inner+=`<div class="fb" hidden></div>`;it.el.innerHTML=inner;
+    if(q.mc){it.el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{it.val=+b.dataset.i;it.el.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b))})}
+    else it.el.querySelector("input").oninput=e=>it.val=e.target.value;
+    items.push(it);d.appendChild(it.el)});
+   el.appendChild(d)});
+  root.appendChild(el)});
+ document.getElementById("res").style.display="none";document.getElementById("redoWrong").disabled=true;document.getElementById("check").disabled=false;start();
+}
+function ok(it){const q=it.q;if(it.val===null||it.val==="")return false;
+ if(q.mc)return it.val===q.a;if(q.f)return !!q.f(it.val);return q.gap.some(g=>norm(it.val)===norm(g))}
+let T=35*60,iv=null;
+function tick(){T--;const m=String(Math.floor(T/60)).padStart(2,"0"),s=String(T%60).padStart(2,"0"),e=document.getElementById("tm");e.textContent=m+":"+s;e.classList.toggle("low",T<300);if(T<=0){stop();check()}}
+function start(){stop();T=35*60;document.getElementById("tm").textContent="35:00";document.getElementById("tm").classList.remove("low");iv=setInterval(tick,1000)}
+function stop(){if(iv){clearInterval(iv);iv=null}}
+function check(){if(!document.getElementById("check").disabled&&iv&&T>0&&items.some(i=>i.val===null||i.val==="")&&!confirm("Còn câu chưa làm. Bạn vẫn muốn nộp bài?"))return;
+ let got=0,right=0;const sc={};
+ items.forEach(it=>{const g=ok(it);sc[it.sec]=sc[it.sec]||[0,0];sc[it.sec][1]+=it.pt;if(g){got+=it.pt;right++;sc[it.sec][0]+=it.pt}
+  it.good=g;it.el.className="q "+(g?"ok":"bad");it.el.classList.add("locked");
+  const fb=it.el.querySelector(".fb");fb.hidden=false;
+  const key=it.q.mc?"ABCD"[it.q.a]+". "+it.q.mc[it.q.a]:(it.q.ans||it.q.gap[0]);
+  fb.textContent=(g?"✓ Đúng. ":"✗ Chưa đúng — đáp án: "+key+". ")+it.q.x;
+  if(it.q.mc)it.el.querySelectorAll(".opt").forEach((b,i)=>{if(i===it.q.a)b.style.borderColor="var(--ok)";else if(b.classList.contains("sel"))b.style.borderColor="var(--bad)"})});
+ stop();got=Math.round(got*10)/10;attempt++;hist.push(got);const nm=document.getElementById("nm").value.trim();
+ const r=document.getElementById("res");r.style.display="block";
+ document.getElementById("score").textContent=got.toFixed(1).replace(".",",")+" / 6,8 điểm";
+ const pct=got/6.8;const f1=x=>(Math.round(x*10)/10).toFixed(1).replace(".",",");document.getElementById("msg").innerHTML=`<p>${nm?"Thí sinh: <b>"+esc(nm)+"</b> · ":""}Lớp: ${esc(document.getElementById("cl").value)||"…"}</p><table class="sc"><tr><th>Phần</th><th>Điểm</th></tr>${Object.keys(sc).map(k=>`<tr><td>${k}</td><td>${f1(sc[k][0])} / ${f1(sc[k][1])}</td></tr>`).join("")}</table>`+`Đúng ${right}/${items.length} câu (quy đổi thang 10: ${(pct*10).toFixed(1).replace(".",",")}). `+(right==items.length?"Tuyệt vời, tròn điểm!":"Xem lại các câu màu đỏ, rồi bấm “Làm lại câu sai” hoặc “Làm bài mới”.");
+ document.getElementById("hist").innerHTML=hist.map((h,i)=>`<li>Lần ${i+1}: ${h.toFixed(1).replace(".",",")} điểm</li>`).join("");
+ document.getElementById("redoWrong").disabled=right==items.length;document.getElementById("check").disabled=true;
+ r.scrollIntoView({behavior:"smooth",block:"center"});
+}
+function redoWrong(){items.forEach(it=>{if(!it.good){it.val=null;it.el.classList.remove("locked","bad");it.el.className="q";it.el.querySelector(".fb").hidden=true;
+  it.el.querySelectorAll(".opt").forEach(b=>{b.classList.remove("sel");b.style.borderColor=""});const i=it.el.querySelector("input");if(i)i.value=""}});
+ document.getElementById("res").style.display="none";document.getElementById("check").disabled=false;document.getElementById("redoWrong").disabled=true;start();
+ const f=items.find(i=>!i.good);if(f)f.el.scrollIntoView({behavior:"smooth",block:"center"})}
+document.getElementById("check").onclick=check;
+document.getElementById("redoWrong").onclick=redoWrong;
+document.getElementById("redoAll").onclick=()=>{build();scrollTo({top:0,behavior:"smooth"})};
+build();
+</script></body></html>
+
+</body></html>

@@ -1,0 +1,306 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ôn tập dung dịch</title>
+<meta name="claude:search" content="Bài trắc nghiệm hóa học lớp 8 về dung dịch, độ tan, nồng độ phần trăm và nồng độ mol, gồm 70 câu để ôn thi học kỳ 1. Học sinh chọn đáp án, có tùy chọn trộn thứ tự đáp án, bấm Submit để chấm điểm và xem lời giải từng câu. Giao diện sáng và tối, dùng được trên điện thoại. Cũng có thể gọi là đề ôn thi, quiz Khoa học tự nhiên 8.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700&display=swap">
+<style>
+/* Layout: one reading column, question map on top, fixed status bar at the bottom. */
+:root{
+  --bg:#EDF2F4; --surface:#FFFFFF; --ink:#12252E; --muted:#55707C; --line:#D2DEE3;
+  --accent:#0B6E7F; --accent-ink:#FFFFFF; --accent-soft:#DCEEF1;
+  --ok:#1B7A43; --ok-soft:#E1F3E8; --bad:#B5342A; --bad-soft:#FBE6E3;
+  --font-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1A20; --surface:#15262E; --ink:#E6F0F3; --muted:#93AAB4; --line:#28404A;
+    --accent:#4FBFD1; --accent-ink:#06232A; --accent-soft:#14383F;
+    --ok:#58C98A; --ok-soft:#12331F; --bad:#F08A80; --bad-soft:#3A1A18;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1A20; --surface:#15262E; --ink:#E6F0F3; --muted:#93AAB4; --line:#28404A;
+  --accent:#4FBFD1; --accent-ink:#06232A; --accent-soft:#14383F;
+  --ok:#58C98A; --ok-soft:#12331F; --bad:#F08A80; --bad-soft:#3A1A18;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:16px; line-height:1.55;
+  padding-block:20px calc(110px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px;min-width:0}
+sub{font-size:.75em;line-height:0}
+h1{font-family:var(--font-display);font-size:clamp(1.6rem,5.5vw,2.2rem);line-height:1.15;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+.lede{margin:8px 0 0;color:var(--muted);font-size:.95rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;min-width:0}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
+.check b{display:block;font-weight:600}
+.check small{display:block;color:var(--muted);font-size:.85rem}
+.map-title{font-size:.8rem;color:var(--muted);margin:0 0 8px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.chip{font:inherit;font-size:.82rem;font-variant-numeric:tabular-nums;height:34px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;padding:0}
+.chip:hover{border-color:var(--accent);color:var(--ink)}
+.chip.done{background:var(--accent-soft);border-color:var(--accent);color:var(--ink);font-weight:600}
+.chip.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.chip.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad);font-weight:600}
+.chip.skip{border-style:dashed;border-color:var(--bad);color:var(--bad)}
+.summary{border-color:var(--accent)}
+.summary .score{font-family:var(--font-display);font-size:2.6rem;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.summary .score span{font-size:1.2rem;color:var(--muted);font-weight:600}
+.summary p{margin:6px 0 0;color:var(--muted)}
+.tally{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.9rem;font-variant-numeric:tabular-nums}
+.tally b{font-weight:700}
+.t-ok{color:var(--ok)} .t-bad{color:var(--bad)}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;scroll-margin-top:12px;min-width:0}
+.q .no{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.q .stem{margin:4px 0 12px;font-weight:500;overflow-wrap:anywhere}
+.stem .sub{display:block;margin-top:6px;font-weight:400}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-width:0}
+.opt:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .key{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--muted)}
+.opt .txt{padding-top:2px;overflow-wrap:anywhere}
+.opt.sel{background:var(--accent-soft);border-color:var(--accent)}
+.opt.sel .key{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.locked .opt{cursor:default}
+.locked .opt:hover{border-color:var(--line)}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.right .key{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.wrong .key{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:8px;font-size:.93rem;background:var(--bg);border:1px solid var(--line)}
+.fb strong{font-weight:700}
+.q.ok .fb strong:first-child{color:var(--ok)}
+.q.bad .fb strong:first-child,.q.skip .fb strong:first-child{color:var(--bad)}
+.q.ok{border-color:var(--ok)} .q.bad{border-color:var(--bad)} .q.skip{border-color:var(--bad);border-style:dashed}
+.only-wrong .q.ok{display:none}
+#list{display:flex;flex-direction:column;gap:12px;min-width:0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.bar-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.status{font-weight:600;font-variant-numeric:tabular-nums}
+.track{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+.btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:11px 24px;background:var(--accent);color:var(--accent-ink);cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Ôn tập thi học kỳ 1 · Lớp 8/1 &amp; 8/2</p>
+    <h1>Dung dịch – Nồng độ dung dịch</h1>
+    <p class="lede">70 câu trắc nghiệm về dung dịch, độ tan, nồng độ phần trăm và nồng độ mol. Chọn một đáp án cho mỗi câu, bấm Submit để chấm điểm và xem lời giải.</p>
+  </header>
+
+  <section class="panel">
+    <label class="check" for="shuffle">
+      <input type="checkbox" id="shuffle">
+      <span><b>Shuffle answer choices each attempt</b><small>Trộn thứ tự đáp án mỗi lần làm</small></span>
+    </label>
+  </section>
+
+  <section class="panel summary" id="summary" hidden>
+    <div class="score" id="scoreBig"></div>
+    <p id="scoreTen"></p>
+    <div class="tally" id="tally"></div>
+    <label class="check" for="onlyWrong" style="margin-top:12px">
+      <input type="checkbox" id="onlyWrong"><span><b>Chỉ hiện câu sai hoặc bỏ trống</b></span>
+    </label>
+  </section>
+
+  <section class="panel">
+    <p class="map-title">Bản đồ câu hỏi</p>
+    <div class="map" id="map"></div>
+  </section>
+
+  <main id="list"></main>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <div>
+      <div class="status" id="status" aria-live="polite">0 / 70 answered</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button class="btn" id="go" type="button">Submit</button>
+  </div>
+</div>
+
+<script>
+const Q=[
+{q:`Dung dịch là`,o:[`hỗn hợp gồm dung môi và chất tan.`,`hợp chất gồm dung môi và chất tan.`,`hỗn hợp đồng nhất gồm dung môi nước và chất tan.`,`hỗn hợp đồng nhất gồm dung môi và chất tan.`],a:3,e:`Dung dịch là hỗn hợp đồng nhất của dung môi và chất tan. Dung môi không nhất thiết phải là nước.`},
+{q:`Dung dịch bão hòa là dung dịch`,o:[`không thể hòa tan thêm chất tan.`,`không thể hòa tan thêm muối ăn NaCl.`,`có thể hòa tan thêm chất tan.`,`có thể hòa tan thêm chất béo.`],a:0,e:`Ở một nhiệt độ xác định, dung dịch không hòa tan thêm được chất tan nữa là dung dịch bão hòa.`},
+{q:`Dung dịch chưa bão hòa là dung dịch`,o:[`có thể hòa tan thêm chất tan.`,`có tỉ lệ 2 : 1 giữa chất tan và dung môi.`,`có tỉ lệ 1 : 1 giữa chất tan và dung môi.`,`có thể hòa tan thêm nước.`],a:0,e:`Dung dịch chưa bão hòa vẫn còn hòa tan thêm được chất tan ở nhiệt độ đó.`},
+{q:`Chất tan có thể tồn tại ở dạng`,o:[`chất rắn.`,`chất lỏng.`,`chất hơi.`,`chất rắn hoặc chất lỏng hoặc chất khí.`],a:3,e:`Chất tan có thể là chất rắn (muối), chất lỏng (rượu) hoặc chất khí (CO<sub>2</sub>).`},
+{q:`Khi hòa tan một ít dầu ăn trong cốc xăng thì xăng đóng vai trò là`,o:[`chất tan.`,`dung môi.`,`chất bão hòa.`,`chất chưa bão hòa.`],a:1,e:`Dầu ăn (lượng ít) là chất tan, xăng (lượng nhiều, hòa tan dầu ăn) là dung môi.`},
+{q:`Khi hòa tan 10 mL rượu ethanol vào 50 mL nước thì`,o:[`rượu là chất tan và nước là dung môi.`,`nước là chất tan và rượu là dung môi.`,`nước và rượu đều là chất tan.`,`nước và rượu đều là dung môi.`],a:0,e:`Chất có lượng ít hơn là chất tan (rượu), chất có lượng nhiều hơn là dung môi (nước).`},
+{q:`Xăng có thể hòa tan vào chất nào sau đây để tạo thành dung dịch?`,o:[`nước.`,`dầu ăn.`,`muối biển.`,`đường.`],a:1,e:`Xăng và dầu ăn đều là chất hữu cơ nên hòa tan được vào nhau. Xăng không tan trong nước, muối hay đường.`},
+{q:`Hai chất nào sau đây không thể hòa tan vào nhau để tạo thành dung dịch?`,o:[`Nước và đường.`,`Dầu ăn và xăng.`,`Rượu và nước.`,`Dầu ăn và cát.`],a:3,e:`Cát không tan trong dầu ăn, nên chỉ tạo hỗn hợp không đồng nhất, không phải dung dịch.`},
+{q:`Khi nói về dung dịch, phát biểu nào sau đây là đúng?`,o:[`Dung dịch là hỗn hợp đồng nhất của dung môi và chất tan.`,`Nước đường không phải là dung dịch.`,`Dầu ăn tan được trong nước.`,`Nước biển không phải là dung dịch.`],a:0,e:`Nước đường và nước biển đều là dung dịch. Dầu ăn không tan trong nước.`},
+{q:`Khi nói về dung dịch, phát biểu nào sau đây là <b>không đúng</b>?`,o:[`Dung dịch là hợp chất đồng nhất của dung môi và chất tan.`,`Xăng là dung môi của dầu ăn.`,`Nước là dung môi của dầu ăn.`,`Chất tan là chất bị tan trong dung môi.`],a:0,e:`Dung dịch là <b>hỗn hợp</b> đồng nhất, không phải hợp chất, nên phát biểu này sai. Lưu ý: nước thực tế không hòa tan dầu ăn, nhưng đề chỉ có một đáp án theo ý người ra đề là phát biểu về "hợp chất".`},
+{q:`Độ tan của chất rắn xác định phụ thuộc vào`,o:[`nhiệt độ.`,`áp suất.`,`loại chất.`,`môi trường.`],a:0,e:`Với chất rắn, độ tan chủ yếu phụ thuộc nhiệt độ. Áp suất chỉ ảnh hưởng đáng kể tới độ tan của chất khí.`},
+{q:`Độ tan của một chất trong nước ở nhiệt độ xác định là`,o:[`số gam chất đó tan trong 100 gam dung dịch.`,`số gam chất đó tan trong 100 gam dung môi.`,`số gam chất đó tan trong nước tạo ra 100 gam dung dịch.`,`số gam chất đó tan trong 100 gam nước để tạo dung dịch bão hòa.`],a:3,e:`Độ tan (S) là số gam chất tan trong 100 gam nước để tạo thành dung dịch bão hòa ở nhiệt độ xác định.`},
+{q:`Khi cho đường vào nước rồi đun lên, độ tan của đường trong nước sẽ`,o:[`tăng lên.`,`giảm đi.`,`không đổi.`,`không xác định được.`],a:0,e:`Độ tan của hầu hết chất rắn tăng khi nhiệt độ tăng, đường cũng vậy.`},
+{q:`Vì sao đun nóng dung dịch là một phương pháp để chất rắn tan nhanh hơn trong nước?`,o:[`Làm mềm chất rắn.`,`Có áp suất cao.`,`Ở nhiệt độ cao, các phân tử nước chuyển động nhanh hơn làm tăng số lần va chạm giữa các phân tử nước với bề mặt chất rắn.`,`Do nhiệt độ cao.`],a:2,e:`Nhiệt độ cao làm phân tử nước chuyển động nhanh hơn, va chạm với bề mặt chất rắn nhiều hơn nên chất rắn tan nhanh hơn.`},
+{q:`Khi tăng nhiệt độ và giảm áp suất thì độ tan của chất khí trong nước`,o:[`đều tăng.`,`đều giảm.`,`có thể tăng hoặc giảm.`,`phần lớn đều tăng.`],a:1,e:`Chất khí tan ít hơn khi nhiệt độ tăng và khi áp suất giảm, nên độ tan đều giảm.`},
+{q:`Cho biết ở nhiệt độ phòng thí nghiệm khoảng 20°C, 10 gam nước có thể hòa tan tối đa 20 gam đường; 3,6 gam muối ăn. Khi khuấy 25 gam đường vào 10 gam nước; 3,5 gam muối ăn vào 10 gam nước trong nhiệt độ phòng thí nghiệm thì thu được`,o:[`dung dịch nước đường bão hòa, dung dịch muối ăn bão hòa.`,`dung dịch nước đường chưa bão hòa, dung dịch muối ăn chưa bão hòa.`,`dung dịch nước đường bão hòa, dung dịch muối ăn chưa bão hòa.`,`dung dịch nước đường chưa bão hòa, dung dịch muối ăn bão hòa.`],a:2,e:`Đường: 25 g &gt; 20 g (tối đa) nên dư 5 g không tan, dung dịch bão hòa. Muối ăn: 3,5 g &lt; 3,6 g nên vẫn hòa tan thêm được, dung dịch chưa bão hòa.`},
+{q:`Nghiền nhỏ chất rắn giúp quá trình hòa tan xảy ra nhanh hơn vì`,o:[`làm các phân tử nước chuyển động nhanh hơn.`,`làm gia tăng diện tích tiếp xúc giữa chất rắn với các phân tử nước.`,`làm giảm diện tích tiếp xúc giữa chất rắn với các phân tử nước.`,`làm các phân tử dung môi chuyển động nhanh hơn.`],a:1,e:`Hạt càng nhỏ thì tổng diện tích bề mặt tiếp xúc với nước càng lớn, chất rắn tan nhanh hơn.`},
+{q:`Xác định độ tan của K<sub>2</sub>CO<sub>3</sub> trong nước ở 20°C. Biết rằng ở nhiệt độ này hòa tan hết 45 gam muối trong 150 gam nước thì dung dịch bão hòa.`,o:[`20 gam.`,`30 gam.`,`45 gam.`,`12 gam.`],a:1,e:`S = 45 ÷ 150 × 100 = 30 gam.`},
+{q:`Hòa tan 14,36 gam NaCl vào 40 gam nước ở nhiệt độ 20°C thì được dung dịch bão hòa. Độ tan của NaCl ở nhiệt độ đó là`,o:[`35,5 gam.`,`35,9 gam.`,`36,5 gam.`,`37,2 gam.`],a:1,e:`S = 14,36 ÷ 40 × 100 = 35,9 gam.`},
+{q:`Ở 20°C hòa tan 40 gam KNO<sub>3</sub> vào trong 95 gam nước thì được dung dịch bão hòa. Độ tan của KNO<sub>3</sub> ở nhiệt độ 20°C là`,o:[`40,1 gam.`,`44,2 gam.`,`42,1 gam.`,`43,5 gam.`],a:2,e:`S = 40 ÷ 95 × 100 ≈ 42,1 gam.`},
+{q:`Khi hòa tan 50 gam đường glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) vào 250 gam nước ở 20°C thì thu được dung dịch bão hòa. Độ tan của đường ở 20°C là`,o:[`20 gam.`,`10 gam.`,`15 gam.`,`30 gam.`],a:0,e:`S = 50 ÷ 250 × 100 = 20 gam.`},
+{q:`Độ tan của KNO<sub>3</sub> ở 40°C là 70 gam. Số gam KNO<sub>3</sub> có trong 340 gam dung dịch bão hòa ở nhiệt độ trên là`,o:[`140 gam.`,`130 gam.`,`120 gam.`,`110 gam.`],a:0,e:`100 g nước hòa tan 70 g KNO<sub>3</sub> tạo 170 g dung dịch bão hòa. Vậy 340 g dung dịch (gấp đôi) chứa 70 × 2 = 140 g KNO<sub>3</sub>.`},
+{q:`Độ tan của NaCl trong nước ở 20°C là 36 gam. Khi mới hòa tan 14 gam NaCl vào 40 gam nước thì phải hòa tan thêm bao nhiêu gam NaCl nữa để dung dịch bão hòa?`,o:[`0,3 gam.`,`0,4 gam.`,`0,6 gam.`,`0,8 gam.`],a:1,e:`40 g nước hòa tan tối đa 36 × 40 ÷ 100 = 14,4 g NaCl. Đã có 14 g nên cần thêm 14,4 − 14 = 0,4 g.`},
+{q:`Độ tan của muối NaCl ở 100°C là 40 gam. Ở nhiệt độ này dung dịch bão hòa NaCl có nồng độ phần trăm là`,o:[`28%.`,`26,72%.`,`28,57%.`,`30,05%.`],a:2,e:`Dung dịch bão hòa gồm 40 g NaCl và 100 g nước (140 g dung dịch). C% = 40 ÷ 140 × 100 ≈ 28,57%.`},
+{q:`Nồng độ phần trăm là nồng độ cho biết số gam chất tan có trong`,o:[`100 gam dung dịch.`,`100 gam dung dịch bão hòa.`,`100 gam nước.`,`1 lít dung dịch.`],a:0,e:`Nồng độ phần trăm (C%) cho biết số gam chất tan có trong 100 gam dung dịch.`},
+{q:`Để tính nồng độ phần trăm của dung dịch H<sub>2</sub>SO<sub>4</sub> ta cần tính`,o:[`số gam H<sub>2</sub>SO<sub>4</sub> có trong 100 gam dung dịch.`,`số gam H<sub>2</sub>SO<sub>4</sub> có trong 1 lít dung dịch.`,`số gam H<sub>2</sub>SO<sub>4</sub> có trong 1000 gam dung dịch.`,`số mol H<sub>2</sub>SO<sub>4</sub> có trong 10 lít dung dịch.`],a:0,e:`C% là số gam chất tan trong 100 gam dung dịch.`},
+{q:`Pha loãng 20 gam dung dịch H<sub>2</sub>SO<sub>4</sub> nồng độ 50% để được 50 gam dung dịch. Nồng độ phần trăm của dung dịch sau khi pha loãng là`,o:[`7%.`,`18%.`,`19%.`,`20%.`],a:3,e:`Chất tan: 20 × 50% = 10 g (không đổi khi pha loãng). C% = 10 ÷ 50 × 100 = 20%.`},
+{q:`Hòa tan 1 mol H<sub>2</sub>SO<sub>4</sub> vào 18 gam nước (D = 1 gam/mL). Nồng độ phần trăm của dung dịch thu được là`,o:[`84,22%.`,`84,15%.`,`84,25%.`,`84,48%.`],a:3,e:`1 mol H<sub>2</sub>SO<sub>4</sub> nặng 98 g. m dung dịch = 98 + 18 = 116 g. C% = 98 ÷ 116 × 100 ≈ 84,48%.`},
+{q:`Hòa tan 20 gam muối ăn vào 80 gam nước được dung dịch muối có nồng độ phần trăm là`,o:[`10%.`,`40%.`,`20%.`,`25%.`],a:2,e:`m dung dịch = 20 + 80 = 100 g. C% = 20 ÷ 100 × 100 = 20%.`},
+{q:`Hòa tan 50 gam NaCl vào 450 gam nước thì thu được dung dịch có nồng độ là`,o:[`15%.`,`20%.`,`10%.`,`5%.`],a:2,e:`m dung dịch = 50 + 450 = 500 g. C% = 50 ÷ 500 × 100 = 10%.`},
+{q:`Để pha 100 gam dung dịch CuSO<sub>4</sub> 4% thì khối lượng nước cần lấy là`,o:[`95 gam.`,`96 gam.`,`97 gam.`,`98 gam.`],a:1,e:`m CuSO<sub>4</sub> = 100 × 4% = 4 g. m nước = 100 − 4 = 96 g.`},
+{q:`Khi làm bay hơi 50 gam một dung dịch muối thì được 0,5 gam muối khan. Xác định nồng độ của dung dịch lúc đầu.`,o:[`1,1%.`,`1%.`,`1,5%.`,`3%.`],a:1,e:`C% = 0,5 ÷ 50 × 100 = 1%.`},
+{q:`Muốn pha 300 gam dung dịch NaCl 20% thì khối lượng H<sub>2</sub>O cần có là`,o:[`480 gam.`,`506 gam.`,`360 gam.`,`240 gam.`],a:3,e:`m NaCl = 300 × 20% = 60 g. m H<sub>2</sub>O = 300 − 60 = 240 g.`},
+{q:`Hòa tan 40 gam đường với nước được dung dịch đường 20%. Khối lượng dung dịch đường thu được là`,o:[`150 gam.`,`170 gam.`,`200 gam.`,`250 gam.`],a:2,e:`m dung dịch = 40 ÷ 20% = 200 g.`},
+{q:`Hòa tan 50 gam đường với nước được dung dịch đường 10%. Khối lượng nước cần để pha chế dung dịch là`,o:[`250 gam.`,`450 gam.`,`50 gam.`,`500 gam.`],a:1,e:`m dung dịch = 50 ÷ 10% = 500 g. m nước = 500 − 50 = 450 g.`},
+{q:`Số gam chất tan BaCl<sub>2</sub> có trong 200 gam dung dịch 5% là`,o:[`20 gam.`,`10 gam.`,`15 gam.`,`1 gam.`],a:1,e:`m BaCl<sub>2</sub> = 200 × 5% = 10 g.`},
+{q:`Muốn pha 150 gam dung dịch CuSO<sub>4</sub> 2% từ dung dịch CuSO<sub>4</sub> 20% thì khối lượng nước cần lấy là`,o:[`140 gam.`,`150 gam.`,`135 gam.`,`137 gam.`],a:2,e:`m CuSO<sub>4</sub> cần = 150 × 2% = 3 g. m dung dịch 20% = 3 ÷ 20% = 15 g. m nước = 150 − 15 = 135 g.`},
+{q:`Có 75 gam dung dịch KOH 30%. Khối lượng KOH cần cho thêm vào dung dịch trên để được dung dịch 56,25% là`,o:[`40 gam.`,`45 gam.`,`33 gam.`,`21 gam.`],a:1,e:`KOH ban đầu: 75 × 30% = 22,5 g. Thêm x gam: (22,5 + x) ÷ (75 + x) = 0,5625, suy ra x = 45 g.`},
+{q:`Khối lượng NaOH có trong 150 gam dung dịch NaOH có nồng độ 10% là`,o:[`10 gam.`,`15 gam.`,`20 gam.`,`25 gam.`],a:1,e:`m NaOH = 150 × 10% = 15 g.`},
+{q:`Có 60 gam dung dịch NaOH 30%. Khối lượng NaOH cần thêm vào dung dịch trên để được dung dịch 44% là`,o:[`18 gam.`,`15 gam.`,`23 gam.`,`21 gam.`],a:1,e:`NaOH ban đầu: 60 × 30% = 18 g. Thêm x gam: (18 + x) ÷ (60 + x) = 0,44, suy ra x = 15 g.`},
+{q:`Làm bay hơi 20 gam nước từ dung dịch có nồng độ 15%, thu được dung dịch có nồng độ 20%. Dung dịch ban đầu có khối lượng là`,o:[`70 gam.`,`80 gam.`,`90 gam.`,`60 gam.`],a:1,e:`Gọi m là khối lượng dung dịch ban đầu. Chất tan không đổi: 0,15m = 0,2(m − 20), suy ra m = 80 g.`},
+{q:`Muốn pha 150 gam dung dịch CuSO<sub>4</sub> 2% từ dung dịch CuSO<sub>4</sub> 20% thì khối lượng dung dịch CuSO<sub>4</sub> 20% cần lấy là`,o:[`14 gam.`,`15 gam.`,`16 gam.`,`17 gam.`],a:1,e:`m CuSO<sub>4</sub> = 150 × 2% = 3 g. m dung dịch 20% = 3 ÷ 20% = 15 g.`},
+{q:`Muốn pha 300 gam dung dịch NaCl 20% thì khối lượng NaCl cần có là`,o:[`40 gam.`,`50 gam.`,`60 gam.`,`70 gam.`],a:2,e:`m NaCl = 300 × 20% = 60 g.`},
+{q:`Số gam H<sub>2</sub>SO<sub>4</sub> và H<sub>2</sub>O cần dùng để pha 200 gam dung dịch H<sub>2</sub>SO<sub>4</sub> 15% là`,o:[`170 gam H<sub>2</sub>SO<sub>4</sub> và 30 gam H<sub>2</sub>O.`,`15 gam H<sub>2</sub>SO<sub>4</sub> và 185 gam H<sub>2</sub>O.`,`185 gam H<sub>2</sub>SO<sub>4</sub> và 15 gam H<sub>2</sub>O.`,`30 gam H<sub>2</sub>SO<sub>4</sub> và 170 gam H<sub>2</sub>O.`],a:3,e:`m H<sub>2</sub>SO<sub>4</sub> = 200 × 15% = 30 g. m H<sub>2</sub>O = 200 − 30 = 170 g.`},
+{q:`Ta có thể pha chế được dung dịch NaCl 15% bằng cách hòa tan`,o:[`15 gam NaCl vào 90 gam H<sub>2</sub>O.`,`15 gam NaCl vào 100 gam H<sub>2</sub>O.`,`30 gam NaCl vào 170 gam H<sub>2</sub>O.`,`15 gam NaCl vào 190 gam H<sub>2</sub>O.`],a:2,e:`30 gam NaCl vào 170 gam nước cho 200 g dung dịch, C% = 30 ÷ 200 × 100 = 15%. Các cách còn lại cho 14,3%, 13% và 7,3%.`},
+{q:`Nồng độ mol/lít của dung dịch là`,o:[`số gam chất tan trong 1 lít dung dịch.`,`số gam chất tan trong 1 lít dung môi.`,`số mol chất tan trong 1 lít dung dịch.`,`số mol chất tan trong 1 lít dung môi.`],a:2,e:`C<sub>M</sub> là số mol chất tan có trong 1 lít dung dịch.`},
+{q:`Để tính nồng độ mol của dung dịch KOH ta cần tính`,o:[`số gam KOH có trong 100 gam dung dịch.`,`số gam KOH có trong 1 lít dung dịch.`,`số gam KOH có trong 1000 gam dung dịch.`,`số mol KOH có trong 1 lít dung dịch.`],a:3,e:`C<sub>M</sub> = n ÷ V, tức số mol chất tan trong 1 lít dung dịch.`},
+{q:`Với một lượng chất tan xác định, khi tăng khối lượng hoặc thể tích dung môi thì`,o:[`C% tăng, C<sub>M</sub> tăng.`,`C% giảm, C<sub>M</sub> giảm.`,`C% tăng, C<sub>M</sub> giảm.`,`C% giảm, C<sub>M</sub> tăng.`],a:1,e:`Thêm dung môi làm dung dịch loãng hơn, nên cả C% và C<sub>M</sub> đều giảm.`},
+{q:`Nồng độ của dung dịch tăng nhanh nhất khi`,o:[`tăng lượng chất tan đồng thời tăng lượng dung môi.`,`tăng lượng chất tan đồng thời giảm lượng dung môi.`,`tăng lượng chất tan đồng thời giữ nguyên lượng dung môi.`,`giảm lượng chất tan đồng thời giảm lượng dung môi.`],a:1,e:`Tử số (chất tan) tăng và mẫu số (dung môi) giảm cùng lúc thì nồng độ tăng nhanh nhất.`},
+{q:`Số mol NaOH trong 400 mL NaOH 6M là`,o:[`1,2 mol.`,`2,4 mol.`,`1,5 mol.`,`4 mol.`],a:1,e:`n = C<sub>M</sub> × V = 6 × 0,4 = 2,4 mol.`},
+{q:`Hòa tan 117 gam NaCl vào nước để được 1,25 lít dung dịch. Dung dịch thu được có nồng độ mol là`,o:[`1,8M.`,`1,7M.`,`1,6M.`,`1,5M.`],a:2,e:`n NaCl = 117 ÷ 58,5 = 2 mol. C<sub>M</sub> = 2 ÷ 1,25 = 1,6M.`},
+{q:`Nồng độ mol của 456 mL dung dịch chứa 10,6 gam Na<sub>2</sub>CO<sub>3</sub> là`,o:[`0,32M.`,`0,129M.`,`0,2M.`,`0,219M.`],a:3,e:`n = 10,6 ÷ 106 = 0,1 mol. C<sub>M</sub> = 0,1 ÷ 0,456 ≈ 0,219M.`},
+{q:`Hòa tan 4 gam NaOH vào nước để được 400 mL dung dịch. Nồng độ mol của dung dịch thu được là`,o:[`0,22M.`,`0,23M.`,`0,24M.`,`0,25M.`],a:3,e:`n = 4 ÷ 40 = 0,1 mol. C<sub>M</sub> = 0,1 ÷ 0,4 = 0,25M.`},
+{q:`Trong 400 mL dung dịch có chứa 19,6 gam H<sub>2</sub>SO<sub>4</sub>. Nồng độ mol của dung dịch là`,o:[`0,2M.`,`0,3M.`,`0,4M.`,`0,5M.`],a:3,e:`n = 19,6 ÷ 98 = 0,2 mol. C<sub>M</sub> = 0,2 ÷ 0,4 = 0,5M.`},
+{q:`Muốn pha 400 mL dung dịch CuSO<sub>4</sub> 0,2M thì khối lượng CuSO<sub>4</sub> cần lấy là`,o:[`10,8 gam.`,`12,8 gam.`,`5,04 gam.`,`10 gam.`],a:1,e:`n = 0,4 × 0,2 = 0,08 mol. m = 0,08 × 160 = 12,8 g.`},
+{q:`Muốn pha 300 mL dung dịch NaCl 3M thì khối lượng NaCl cần lấy là`,o:[`52,65 gam.`,`54,65 gam.`,`60,12 gam.`,`60,18 gam.`],a:0,e:`n = 0,3 × 3 = 0,9 mol. m = 0,9 × 58,5 = 52,65 g.`},
+{q:`Muốn pha 100 mL dung dịch H<sub>2</sub>SO<sub>4</sub> 3M thì khối lượng H<sub>2</sub>SO<sub>4</sub> cần lấy là`,o:[`26,4 gam.`,`27,5 gam.`,`28,6 gam.`,`29,4 gam.`],a:3,e:`n = 0,1 × 3 = 0,3 mol. m = 0,3 × 98 = 29,4 g.`},
+{q:`Muốn pha 250 mL dung dịch NaOH nồng độ 0,5M từ dung dịch NaOH 2M thì thể tích dung dịch NaOH 2M cần lấy là`,o:[`62,5 mL.`,`67,5 mL.`,`68,6 mL.`,`69,4 mL.`],a:0,e:`n NaOH cần = 0,25 × 0,5 = 0,125 mol. V dung dịch 2M = 0,125 ÷ 2 = 0,0625 L = 62,5 mL.`},
+{q:`Tính khối lượng của Ba(OH)<sub>2</sub> hòa tan trong 300 mL Ba(OH)<sub>2</sub> 0,4M.`,o:[`20,52 gam.`,`2,052 gam.`,`4,75 gam.`,`9,474 gam.`],a:0,e:`n = 0,3 × 0,4 = 0,12 mol. m = 0,12 × 171 = 20,52 g.`},
+{q:`Lấy mỗi chất 10 gam hòa tan hoàn toàn vào nước thành 200 mL dung dịch. Hỏi dung dịch chất nào có nồng độ mol lớn nhất?`,o:[`Na<sub>2</sub>CO<sub>3</sub>.`,`Na<sub>2</sub>SO<sub>4</sub>.`,`NaH<sub>2</sub>PO<sub>4</sub>.`,`Ca(NO<sub>3</sub>)<sub>2</sub>.`],a:0,e:`Cùng khối lượng và cùng thể tích, chất có khối lượng mol nhỏ nhất sẽ có nồng độ mol lớn nhất: Na<sub>2</sub>CO<sub>3</sub> (106) &lt; NaH<sub>2</sub>PO<sub>4</sub> (120) &lt; Na<sub>2</sub>SO<sub>4</sub> (142) &lt; Ca(NO<sub>3</sub>)<sub>2</sub> (164). Cụ thể: 0,094M; 0,083M; 0,070M; 0,061M.`},
+{q:`Dung dịch HCl 25% (D = 1,198 g/mL). C<sub>M</sub> bằng`,o:[`8 M.`,`8,2 M.`,`7,9 M.`,`6,5 M.`],a:1,e:`C<sub>M</sub> = 10 × D × C% ÷ M = 10 × 1,198 × 25 ÷ 36,5 ≈ 8,2M.`},
+{q:`Pha 1,5 lít dung dịch CuSO<sub>4</sub> 1,2M vào 2,5 lít dung dịch CuSO<sub>4</sub> 0,6M. Nồng độ mol của dung dịch sau pha chế là`,o:[`0,9 M.`,`0,825 M.`,`2,0 M.`,`1,8 M.`],a:1,e:`n = 1,5 × 1,2 + 2,5 × 0,6 = 1,8 + 1,5 = 3,3 mol. V = 1,5 + 2,5 = 4 L. C<sub>M</sub> = 3,3 ÷ 4 = 0,825M.`},
+{q:`Trộn 2 lít dung dịch HCl 4M vào 1 lít dung dịch HCl 0,5M. Nồng độ mol của dung dịch mới là`,o:[`2,82M.`,`2,81M.`,`2,83M.`,`3,4M.`],a:2,e:`n = 2 × 4 + 1 × 0,5 = 8,5 mol. V = 3 L. C<sub>M</sub> = 8,5 ÷ 3 ≈ 2,83M.`},
+{q:`Pha loãng 20 gam dung dịch H<sub>2</sub>SO<sub>4</sub> nồng độ 50% để được 50 gam dung dịch. Dung dịch sau khi pha loãng có khối lượng riêng D = 1,1 g/mL. Nồng độ mol của dung dịch là`,o:[`2,24M.`,`1,24M.`,`1,84M.`,`2,5M.`],a:0,e:`n H<sub>2</sub>SO<sub>4</sub> = 10 ÷ 98 ≈ 0,102 mol. V = 50 ÷ 1,1 ≈ 45,45 mL = 0,04545 L. C<sub>M</sub> = 0,102 ÷ 0,04545 ≈ 2,24M.`},
+{q:`Nồng độ phần trăm của dung dịch NaOH 4M (D = 1,43 g/mL) là`,o:[`11%.`,`12,2%.`,`11,19%.`,`11,179%.`],a:2,e:`C% = C<sub>M</sub> × M ÷ (10 × D) = 4 × 40 ÷ (10 × 1,43) ≈ 11,19%.`},
+{q:`Để có dung dịch NaOH nồng độ 15% người ta làm như sau:`,o:[`Cho 15 g NaOH hòa tan vào 100 g nước.`,`Cho 15 g NaOH hòa tan vào 85 g nước.`,`Cho 15 g NaOH hòa tan vào 100 mL nước.`,`Cho 15 g NaOH hòa tan vào 115 mL nước.`],a:1,e:`15 g NaOH + 85 g nước = 100 g dung dịch, C% = 15%. Dùng 100 g nước thì C% chỉ còn 15 ÷ 115 ≈ 13%.`},
+{q:`Để có dung dịch CuSO<sub>4</sub> nồng độ 0,5M người ta làm như sau:`,o:[`Hòa tan 8 g CuSO<sub>4</sub> vào 100 mL nước.`,`Hòa tan 8 g CuSO<sub>4</sub> vào 100 g nước.`,`Hòa tan 8 g CuSO<sub>4</sub> vào 70 g nước khuấy đều, rồi thêm nước cho đủ 100 mL.`,`Hòa tan 8 g CuSO<sub>4</sub> vào 92 g nước.`],a:2,e:`8 g CuSO<sub>4</sub> = 0,05 mol. Để C<sub>M</sub> = 0,5M thì thể tích <b>dung dịch</b> phải là 0,05 ÷ 0,5 = 0,1 L = 100 mL, nên phải thêm nước cho đủ 100 mL (không phải 100 mL nước).`},
+{q:`Người ta thường dùng dung dịch muối ăn (NaCl) đậm đặc để rửa rau, diệt khuẩn. Một số gia đình có thói quen ngâm rau trong nước muối rất mặn, cho rằng "càng mặn, diệt khuẩn càng tốt". Có người thắc mắc: "Nếu độ mặn quá cao, liệu rau có bị héo không?"<span class="sub">Cho các phát biểu:<br>(a) Dung dịch muối đậm đặc thường được gọi là dung dịch bão hòa, nghĩa là không thể hòa tan thêm muối nữa.<br>(b) Dung dịch muối đậm đặc có nồng độ phần trăm cao, có thể khiến nước trong tế bào rau bị rút ra do chênh lệch nồng độ, làm rau héo.<br>(c) Dung dịch muối quá mặn vẫn không bao giờ ảnh hưởng xấu đến rau quả, vì muối chỉ có vai trò sát khuẩn, không liên quan đến áp suất thẩm thấu.<br>(d) Một dung dịch muối bão hòa ở nhiệt độ phòng sẽ thay đổi nồng độ % nếu làm lạnh dung dịch.<br><b>Số phát biểu đúng:</b></span>`,o:[`1`,`2`,`3`,`4`],fixed:1,a:1,e:`Đúng: (b) và (d). (a) sai vì đậm đặc không đồng nghĩa với bão hòa. (b) đúng vì nước trong tế bào bị rút ra ngoài do chênh lệch nồng độ (áp suất thẩm thấu). (c) sai vì muối quá mặn làm rau héo. (d) đúng vì làm lạnh làm giảm độ tan, muối kết tinh bớt ra nên nồng độ % giảm.`},
+{q:`Tại một nhà thuốc, một chai cồn được dán nhãn "Cồn y tế 70 độ". Một nhóm sinh viên thảo luận về ý nghĩa của "70 độ" và các ứng dụng của nó.<span class="sub">Cho các phát biểu:<br>(a) "Cồn 70 độ" có nghĩa là trong 100 mL dung dịch sẽ có 70 mL cồn (ethanol) nguyên chất.<br>(b) Cồn 90 độ chắc chắn có khả năng sát khuẩn tốt hơn cồn 70 độ vì nồng độ cồn cao hơn sẽ diệt vi khuẩn nhanh hơn.<br>(c) Vì là cồn y tế, nó hoàn toàn tinh khiết và có thể dùng để pha đồ uống như rượu thông thường.<br>(d) Cồn 70 độ là dung môi hữu cơ dễ bay hơi và rất dễ cháy, cần bảo quản ở nơi thoáng mát và tránh xa nguồn lửa.<br><b>Số phát biểu đúng:</b></span>`,o:[`1`,`2`,`3`,`4`],fixed:1,a:1,e:`Đúng: (a) và (d). (a) đúng, đó là định nghĩa độ rượu. (b) sai vì cồn 70 độ diệt khuẩn tốt hơn cồn 90 độ (cồn quá đặc làm đông tụ lớp protein ngoài vi khuẩn, cồn khó thấm vào bên trong). (c) sai vì cồn y tế không tinh khiết, không dùng để uống. (d) đúng.`},
+{q:`Một người pha một cốc trà chanh đá. Sau khi cho rất nhiều đường vào cốc nước trà chanh đá và khuấy kĩ, người đó nhận thấy vẫn còn một lượng đường không tan lắng ở đáy cốc. Dựa trên quan sát này, có thể kết luận gì về trạng thái của dung dịch nước trà ở thời điểm đó?<span class="sub">Cho các phát biểu:<br>(a) Do nhiệt độ của nước trà thấp (vì có đá) nên đường không thể tan được.<br>(b) Dung dịch nước trà đã trở nên quá loãng do lượng nước từ đá tan ra.<br>(c) Đây là một dung dịch chưa bão hòa, cần phải khuấy thêm một lúc nữa để đường tan hết.<br>(d) Tại nhiệt độ đó, dung dịch nước trà đã đạt trạng thái bão hòa, không thể hòa tan thêm đường được nữa.<br><b>Số phát biểu sai:</b></span>`,o:[`1`,`2`,`3`,`4`],fixed:1,a:2,e:`Sai: (a), (b), (c). Đường vẫn tan được ở nhiệt độ thấp, chỉ tan ít hơn, nên (a) sai. (b) sai vì lượng đường dư không liên quan đến việc nước loãng. (c) sai vì đường còn dư lắng đáy sau khi khuấy kĩ nghĩa là dung dịch đã bão hòa. Chỉ có (d) đúng.`}
+];
+const LET=['A','B','C','D'];
+const TOTAL=Q.length;
+const $=s=>document.querySelector(s);
+let order=[],answers=new Array(TOTAL).fill(null),submitted=false;
+
+function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function makeOrder(){
+  const sh=$('#shuffle').checked;
+  order=Q.map(q=>{const idx=q.o.map((_,i)=>i);return(sh&&!q.fixed)?shuffle(idx):idx;});
+}
+function build(){
+  $('#list').innerHTML=Q.map((q,i)=>{
+    const opts=order[i].map((oi,k)=>`<label class="opt${answers[i]===oi?' sel':''}"><input type="radio" name="q${i}" value="${oi}"${answers[i]===oi?' checked':''}><span class="key">${LET[k]}</span><span class="txt">${q.o[oi]}</span></label>`).join('');
+    return `<article class="q" id="q${i}" data-i="${i}"><div class="no">Câu ${i+1}</div><p class="stem">${q.q}</p><div class="opts">${opts}</div><div class="fb" hidden></div></article>`;
+  }).join('');
+}
+function buildMap(){
+  $('#map').innerHTML=Q.map((_,i)=>`<button type="button" class="chip" data-go="${i}" id="c${i}" aria-label="Đến câu ${i+1}">${i+1}</button>`).join('');
+}
+function countAnswered(){return answers.filter(a=>a!==null).length;}
+function updateStatus(){
+  const n=countAnswered();
+  if(submitted){
+    const s=score();
+    $('#status').textContent=`Score ${s} / ${TOTAL}`;
+    $('#fill').style.width=(s/TOTAL*100)+'%';
+  }else{
+    $('#status').textContent=`${n} / ${TOTAL} answered`;
+    $('#fill').style.width=(n/TOTAL*100)+'%';
+    answers.forEach((a,i)=>{const c=$('#c'+i);c.className='chip'+(a!==null?' done':'');});
+  }
+}
+function score(){return Q.reduce((s,q,i)=>s+(answers[i]===q.a?1:0),0);}
+
+function submit(){
+  submitted=true;
+  let ok=0,bad=0,skip=0;
+  Q.forEach((q,i)=>{
+    const card=$('#q'+i),a=answers[i];
+    const cls=a===null?'skip':(a===q.a?'ok':'bad');
+    if(cls==='ok')ok++;else if(cls==='bad')bad++;else skip++;
+    card.classList.add(cls,'locked');
+    card.querySelectorAll('.opt').forEach(l=>{
+      const v=+l.querySelector('input').value;
+      l.querySelector('input').disabled=true;
+      if(v===q.a)l.classList.add('right');
+      else if(v===a)l.classList.add('wrong');
+    });
+    const key=LET[order[i].indexOf(q.a)];
+    const head=cls==='ok'?'<strong>Đúng.</strong> ':cls==='bad'?`<strong>Sai.</strong> Đáp án đúng: <b>${key}</b>. `:`<strong>Chưa trả lời.</strong> Đáp án đúng: <b>${key}</b>. `;
+    const fb=card.querySelector('.fb');fb.innerHTML=head+q.e;fb.hidden=false;
+    $('#c'+i).className='chip '+cls;
+  });
+  const s=ok;
+  $('#scoreBig').innerHTML=`${s}<span> / ${TOTAL} câu đúng</span>`;
+  $('#scoreTen').textContent=`Điểm quy đổi thang 10: ${(s/TOTAL*10).toFixed(2).replace('.',',')}`;
+  $('#tally').innerHTML=`<span class="t-ok"><b>${ok}</b> đúng</span><span class="t-bad"><b>${bad}</b> sai</span><span><b>${skip}</b> bỏ trống</span>`;
+  $('#summary').hidden=false;
+  $('#go').textContent='Làm lại';
+  updateStatus();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function retry(){
+  submitted=false;answers=new Array(TOTAL).fill(null);
+  $('#summary').hidden=true;$('#onlyWrong').checked=false;$('#list').classList.remove('only-wrong');
+  $('#go').textContent='Submit';
+  makeOrder();build();buildMap();updateStatus();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('#list').addEventListener('change',e=>{
+  if(submitted||e.target.type!=='radio')return;
+  const i=+e.target.name.slice(1);
+  answers[i]=+e.target.value;
+  e.target.closest('.opts').querySelectorAll('.opt').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));
+  updateStatus();
+});
+$('#map').addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');if(!b)return;
+  const el=$('#q'+b.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('#go').addEventListener('click',()=>submitted?retry():submit());
+$('#shuffle').addEventListener('change',()=>{
+  try{localStorage.setItem('dd-shuffle',$('#shuffle').checked?'1':'0');}catch(_){}
+  if(!submitted){makeOrder();build();updateStatus();}
+});
+$('#onlyWrong').addEventListener('change',e=>$('#list').classList.toggle('only-wrong',e.target.checked));
+
+try{$('#shuffle').checked=localStorage.getItem('dd-shuffle')==='1';}catch(_){}
+makeOrder();build();buildMap();updateStatus();
+</script>
+
+</body></html>

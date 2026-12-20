@@ -1,0 +1,342 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}body{margin:0}</style>
+<title>Ôn tập Hóa 8</title>
+<meta name="claude:search" content="Bài ôn tập Hóa học lớp 8 gồm trắc nghiệm nhiều lựa chọn, đúng sai, trả lời ngắn và tự luận về phản ứng hóa học, bảo toàn khối lượng, mol, thể tích khí, nồng độ dung dịch. Nhập tên, lọc theo dạng bài, tùy chọn trộn đáp án, bấm Submit để chấm điểm và xem lời giải từng câu. Có thể làm lại nhiều lần. Header đỏ đậm, dùng được trên điện thoại.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@600;700&display=swap">
+<style>
+/* Layout: full-width dark red masthead, one reading column of sections, fixed status bar at the bottom. */
+:root{
+  --bg:#F4F2F2; --surface:#FFFFFF; --ink:#211B1C; --muted:#6B5F61; --line:#DED7D8;
+  --red:#8A1220; --red-ink:#FFFFFF; --red-soft:#F7E4E6; --hdr:#7A0F1C;
+  --ok:#1B7A43; --ok-soft:#E1F3E8; --bad:#B5342A; --bad-soft:#FBE6E3;
+  --font-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161112; --surface:#211A1B; --ink:#F1E9EA; --muted:#B3A5A8; --line:#3A2F31;
+    --red:#E0606F; --red-ink:#2A0709; --red-soft:#3C1D21; --hdr:#5E0B15;
+    --ok:#58C98A; --ok-soft:#12331F; --bad:#F08A80; --bad-soft:#3A1A18;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161112; --surface:#211A1B; --ink:#F1E9EA; --muted:#B3A5A8; --line:#3A2F31;
+  --red:#E0606F; --red-ink:#2A0709; --red-soft:#3C1D21; --hdr:#5E0B15;
+  --ok:#58C98A; --ok-soft:#12331F; --bad:#F08A80; --bad-soft:#3A1A18;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+.in{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+sup{font-size:.7em;line-height:0}sub{font-size:.7em;line-height:0}
+.hero{background:var(--hdr);color:#fff;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:26px}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.1rem,9vw,3.4rem);line-height:1.05;margin:0;letter-spacing:-.015em}
+.hero p{margin:10px 0 0;max-width:46ch;color:#F6DADD;font-size:1rem}
+.hero .tag{font-size:.75rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:#F6DADD;margin:0 0 8px}
+.page{display:flex;flex-direction:column;gap:16px;padding-top:18px;min-width:0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;min-width:0}
+label.fl{display:block;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.text{font:inherit;width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+.text:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.err{color:var(--bad);font-size:.88rem;margin:6px 0 0;font-weight:600}
+.fgroup{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.fchip{font:inherit;font-size:.88rem;font-weight:600;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;min-height:36px}
+.fchip:hover{border-color:var(--red)}
+.fchip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.fchip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin-top:14px}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}
+.check b{display:block;font-weight:600}
+.check small{display:block;color:var(--muted);font-size:.85rem}
+.summary{border-color:var(--red)}
+.summary .who{font-size:.85rem;color:var(--muted);margin:0}
+.summary .score{font-family:var(--font-display);font-size:2.8rem;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums}
+.summary .score span{font-size:1.1rem;color:var(--muted);font-weight:600}
+.break{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.break div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.88rem;font-variant-numeric:tabular-nums}
+.break b{display:block;font-size:1.15rem}
+.sec{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sec h2{font-family:var(--font-display);font-size:1.35rem;margin:10px 0 0;line-height:1.2;text-wrap:balance}
+.sec .hint{margin:-6px 0 0;color:var(--muted);font-size:.9rem}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0}
+.q .no{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.q .stem{margin:4px 0 12px;font-weight:500;overflow-wrap:anywhere}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}.q.skip{border-color:var(--bad);border-style:dashed}
+.opts{display:grid;gap:8px}
+.opt{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;min-width:0}
+.opt:hover{border-color:var(--red)}
+.opt input,.yn input{position:absolute;opacity:0;pointer-events:none}
+.opt .key{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--muted)}
+.opt .txt{padding-top:2px;overflow-wrap:anywhere}
+.opt.sel{background:var(--red-soft);border-color:var(--red)}
+.opt.sel .key{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.opt:has(input:focus-visible),.yn:has(input:focus-visible){outline:2px solid var(--red);outline-offset:2px}
+.locked .opt,.locked .yn{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.right .key{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.opt.wrong .key{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.tfs{display:grid;gap:10px}
+.tf{border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
+.tf.ok{border-color:var(--ok)}.tf.bad{border-color:var(--bad)}.tf.skip{border-color:var(--bad);border-style:dashed}
+.tft{overflow-wrap:anywhere}
+.tfb{display:flex;gap:8px;margin-top:8px}
+.yn{border:1px solid var(--line);border-radius:8px;padding:6px 18px;font-weight:700;cursor:pointer;min-width:84px;text-align:center}
+.yn:hover{border-color:var(--red)}
+.yn.sel{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.yn.right{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.yn.wrong{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.ans{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ans .text{width:min(220px,100%)}
+.ans .unit{color:var(--muted);font-weight:600}
+textarea.text{min-height:96px;resize:vertical;font-family:inherit}
+.fb{margin-top:10px;padding:10px 12px;border-radius:8px;font-size:.92rem;background:var(--bg);border:1px solid var(--line);overflow-wrap:anywhere}
+.fb strong:first-child{font-weight:700}
+.ok>.fb strong:first-child,.tf.ok>.fb strong:first-child{color:var(--ok)}
+.bad>.fb strong:first-child,.skip>.fb strong:first-child{color:var(--bad)}
+.note{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+.bar-in{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.status{font-weight:600;font-variant-numeric:tabular-nums}
+.track{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--red);transition:width .2s}
+.btn{font:inherit;font-weight:700;border:0;border-radius:8px;padding:11px 24px;background:var(--red);color:var(--red-ink);cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+
+<header class="hero">
+  <div class="in">
+    <p class="tag">Ôn tập · Hóa học lớp 8</p>
+    <h1>HÓA 8</h1>
+    <p>Làm bài, nộp để chấm điểm và xem lời giải, rồi bấm Làm lại để luyện thêm bao nhiêu lần cũng được.</p>
+  </div>
+</header>
+
+<div class="in page">
+  <section class="panel">
+    <label class="fl" for="name">Your name</label>
+    <input class="text" id="name" type="text" autocomplete="name" placeholder="Type your full name">
+    <p class="err" id="nameErr" hidden>Hãy nhập họ tên trước khi nộp bài.</p>
+
+    <div class="fgroup">
+      <span class="fl" style="margin:0">Bộ đề</span>
+      <div class="chips" id="setChips"><button type="button" class="fchip" aria-pressed="true">Bộ đề ôn tập</button></div>
+    </div>
+    <div class="fgroup">
+      <span class="fl" style="margin:0">Dạng bài</span>
+      <div class="chips" id="typeChips"></div>
+    </div>
+
+    <label class="check" for="shuffle">
+      <input type="checkbox" id="shuffle">
+      <span><b>Shuffle answer choices each attempt</b><small>Trộn thứ tự đáp án mỗi lần làm (áp dụng cho phần trắc nghiệm nhiều lựa chọn)</small></span>
+    </label>
+  </section>
+
+  <section class="panel summary" id="summary" hidden></section>
+
+  <main id="secs" style="display:flex;flex-direction:column;gap:20px;min-width:0"></main>
+</div>
+
+<div class="bar">
+  <div class="bar-in">
+    <div>
+      <div class="status" id="status" aria-live="polite">0 / 32 answered</div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <button class="btn" id="go" type="button">Submit</button>
+  </div>
+</div>
+
+<script>
+const MCQ=[
+{q:`Chất tạo ra sau phản ứng hóa học là gì?`,o:[`Chất phản ứng.`,`Chất lỏng.`,`Chất sản phẩm.`,`Chất khí.`],a:2,e:`Chất ban đầu bị biến đổi là chất phản ứng, chất mới tạo ra sau phản ứng là chất sản phẩm.`},
+{q:`Iron (sắt) phản ứng với khí chlorine sinh ra iron(III) chloride. Phản ứng hoá học được biểu diễn bằng phương trình dạng chữ là`,o:[`Iron + chlorine → iron(III) chloride.`,`Iron(III) chloride → iron + chlorine.`,`Iron + iron(III) chloride → chlorine.`,`Iron(III) chloride + chlorine → iron.`],a:0,e:`Chất phản ứng (iron, chlorine) viết ở vế trái, chất sản phẩm (iron(III) chloride) viết ở vế phải.`},
+{q:`Quá trình nào sau đây thể hiện sự biến đổi hoá học?`,o:[`Thanh sắt bị dát mỏng.`,`Nước lỏng chuyển thành nước đá khi để trong tủ lạnh.`,`Uốn sợi nhôm thành chiếc móc phơi quần áo.`,`Đốt cháy mẩu giấy.`],a:3,e:`Đốt cháy giấy tạo ra chất mới (tro, khí carbon dioxide, hơi nước) nên là biến đổi hóa học. Dát mỏng, uốn, đông đá chỉ đổi hình dạng hoặc trạng thái, là biến đổi vật lí.`},
+{q:`Trước và sau một phản ứng hóa học, yếu tố nào sau đây thay đổi?`,o:[`khối lượng các nguyên tử.`,`số lượng các nguyên tử.`,`liên kết giữa các nguyên tử.`,`thành phần các nguyên tố.`],a:2,e:`Trong phản ứng hóa học, liên kết giữa các nguyên tử bị phá vỡ rồi hình thành liên kết mới. Số lượng, khối lượng nguyên tử và thành phần nguyên tố không đổi.`},
+{q:`Để xác định khí A nặng hơn hay nhẹ hơn khí B bao nhiêu lần, ta dựa vào tỉ số giữa`,o:[`khối lượng mol của khí A (M<sub>A</sub>) và khối lượng mol của không khí.`,`khối lượng mol của khí A (M<sub>A</sub>) và khối lượng mol của khí B (M<sub>B</sub>).`,`khối lượng gam của khí A (m<sub>A</sub>) và khối lượng gam của khí B (m<sub>B</sub>).`,`khối lượng mol của khí B (M<sub>B</sub>) và khối lượng mol của không khí.`],a:1,e:`Tỉ khối của khí A so với khí B: d<sub>A/B</sub> = M<sub>A</sub> ÷ M<sub>B</sub>.`},
+{q:`Có thể thu khí H<sub>2</sub> bằng cách nào:`,o:[`đặt đứng bình.`,`đặt úp bình.`,`đặt ngang bình.`,`cách A và B.`],a:1,e:`H<sub>2</sub> (M = 2) nhẹ hơn không khí (M ≈ 29) nên bay lên trên. Muốn thu được phải đặt úp bình để khí dồn lên đáy bình ở phía trên.`},
+{q:`Cho biết 6,4 gam khí oxygen ở điều kiện chuẩn có thể tích là:`,o:[`4,958 lít`,`24,79 lít`,`74,37 lít`,`99,16 lít`],a:0,e:`n O<sub>2</sub> = 6,4 ÷ 32 = 0,2 mol. V = 0,2 × 24,79 = 4,958 lít.`},
+{q:`Chọn khẳng định đúng trong các khẳng định sau?`,o:[`Tổng khối lượng sản phẩm bằng tổng khối lượng các chất tham gia phản ứng.`,`Tổng khối lượng sản phẩm nhỏ hơn tổng khối lượng các chất tham gia phản ứng.`,`Tổng khối lượng sản phẩm lớn hơn tổng khối lượng các chất tham gia phản ứng.`,`Tổng khối lượng sản phẩm nhỏ hơn hoặc bằng tổng khối lượng các chất tham gia phản ứng.`],a:0,e:`Định luật bảo toàn khối lượng: trong phản ứng hóa học, tổng khối lượng các chất sản phẩm bằng tổng khối lượng các chất phản ứng.`},
+{q:`Cho phản ứng hóa học: Al + HCl ⟶ AlCl<sub>3</sub> + H<sub>2</sub>. Tỉ lệ số mol các chất trên phương trình lần lượt là:`,o:[`1, 1, 1, 1.`,`2, 3, 6, 3.`,`2, 6, 2, 3.`,`1, 3, 1, 3.`],a:2,e:`Cân bằng: 2Al + 6HCl → 2AlCl<sub>3</sub> + 3H<sub>2</sub>. Mỗi vế có 2 Al, 6 H và 6 Cl. Hệ số lần lượt là 2, 6, 2, 3.`},
+{q:`Sulfur cháy theo sơ đồ phản ứng sau: Sulfur + oxygen → sulfur dioxide.<br>Nếu đốt cháy 48 gam sulfur và thu được 96 gam sulfur dioxide thì khối lượng oxygen đã tham gia vào phản ứng là:`,o:[`40 gam`,`44 gam`,`48 gam`,`52 gam`],a:2,e:`Bảo toàn khối lượng: m oxygen = m sulfur dioxide − m sulfur = 96 − 48 = 48 gam.`}
+];
+const TF=[
+{q:`Trong các phát biểu sau, phát biểu nào đúng, phát biểu nào sai?`,items:[
+ {t:`Ở 25 °C và 1 bar, 1,5 mol khí chiếm thể tích là 3,7185 lít.`,a:0,e:`Ở 25 °C và 1 bar, 1 mol khí chiếm 24,79 lít. V = 1,5 × 24,79 = 37,185 lít, không phải 3,7185 lít.`},
+ {t:`Khối lượng của 1,2395 lít khí H<sub>2</sub> ở điều kiện chuẩn có khối lượng là 0,1 gam.`,a:1,e:`n H<sub>2</sub> = 1,2395 ÷ 24,79 = 0,05 mol. m = 0,05 × 2 = 0,1 gam.`},
+ {t:`Hợp chất khí X có tỉ khối so với hydrogen bằng 22. Công thức hóa học của X có thể là CO<sub>2</sub>.`,a:1,e:`M<sub>X</sub> = 22 × 2 = 44. CO<sub>2</sub> có M = 12 + 2 × 16 = 44.`},
+ {t:`Khí Hydrogen nhẹ hơn khí Oxygen 16 lần.`,a:1,e:`M O<sub>2</sub> ÷ M H<sub>2</sub> = 32 ÷ 2 = 16 nên hydrogen nhẹ hơn oxygen 16 lần.`}]},
+{q:`Trong các phát biểu sau, phát biểu nào đúng, phát biểu nào sai?`,items:[
+ {t:`Độ tan của một chất trong nước là số gam chất đó tan trong 100 g nước để tạo thành dung dịch bão hòa ở nhiệt độ, áp suất xác định.`,a:1,e:`Đúng, đây là định nghĩa độ tan.`},
+ {t:`Hai dung dịch đường và muối ăn có cùng khối lượng, cùng nồng độ phần trăm thì chứa khối lượng đường và muối ăn bằng nhau.`,a:1,e:`m chất tan = m dung dịch × C% ÷ 100, nên cùng khối lượng và cùng C% thì khối lượng chất tan bằng nhau.`},
+ {t:`Hai dung dịch NaOH và H<sub>2</sub>SO<sub>4</sub> có cùng thể tích, cùng nồng độ mol thì chứa khối lượng chất tan bằng nhau.`,a:0,e:`Cùng thể tích và cùng C<sub>M</sub> thì số mol bằng nhau, nhưng khối lượng mol khác nhau (NaOH: 40, H<sub>2</sub>SO<sub>4</sub>: 98) nên khối lượng chất tan khác nhau.`},
+ {t:`Hai dung dịch NaOH và H<sub>2</sub>SO<sub>4</sub> có cùng thể tích, cùng nồng độ mol thì chứa số mol chất tan bằng nhau.`,a:1,e:`n = C<sub>M</sub> × V, cùng C<sub>M</sub> và cùng V nên số mol bằng nhau.`}]},
+{q:`Trong các phát biểu sau, phát biểu nào đúng, phát biểu nào sai?`,items:[
+ {t:`Trong 200 ml dung dịch có hòa tan 8,5 gam sodium nitrate (NaNO<sub>3</sub>). Nồng độ mol của dung dịch là 0,5 gam.`,a:0,e:`n NaNO<sub>3</sub> = 8,5 ÷ 85 = 0,1 mol. C<sub>M</sub> = 0,1 ÷ 0,2 = 0,5 M. Nồng độ mol có đơn vị mol/L (M), không phải gam, nên phát biểu sai.`},
+ {t:`Trộn 100 ml dung dịch NaOH 1M với 150 ml dung dịch NaOH aM, thu được dung dịch có nồng độ 1,6M. Giá trị của a là 2.`,a:1,e:`Tổng số mol: 0,1 × 1 + 0,15 × a = 0,25 × 1,6 = 0,4. Suy ra a = 0,3 ÷ 0,15 = 2.`},
+ {t:`Hòa tan 40 g đường với nước được dung dịch đường 20%, khối lượng dung dịch đường thu được là 200 gam.`,a:1,e:`m dung dịch = 40 ÷ 20% = 200 gam.`},
+ {t:`Cho mẩu magnesium phản ứng với dung dịch hydrochloric acid thấy tạo thành muối magnesium chloride và khí hydrogen. Tổng khối lượng của magnesium và hydrochloric acid bằng tổng khối lượng muối magnesium chloride và khí hydrogen.`,a:1,e:`Đúng theo định luật bảo toàn khối lượng.`}]},
+{q:`Trong các phát biểu sau, phát biểu nào đúng, phát biểu nào sai?`,items:[
+ {t:`Số mol NaOH có trong 100 mL dung dịch NaOH 0,1 M là 0,1 mol.`,a:0,e:`n = C<sub>M</sub> × V = 0,1 × 0,1 = 0,01 mol (100 mL = 0,1 L), không phải 0,1 mol.`},
+ {t:`Trộn lẫn 2 lít dung dịch urea 0,02 M (dung dịch A) với 3 lít dung dịch urea 0,1 M (dung dịch B), thu được 5 lít dung dịch C. Nồng độ mol của dung dịch C là 0,12 M.`,a:0,e:`n = 2 × 0,02 + 3 × 0,1 = 0,34 mol. C<sub>M</sub> = 0,34 ÷ 5 = 0,068 M, không phải 0,12 M.`},
+ {t:`Hòa tan 15 gam sodium chloride (NaCl) vào 55 gam nước. Nồng độ phần trăm của dung dịch là 21,43%.`,a:1,e:`m dung dịch = 15 + 55 = 70 g. C% = 15 ÷ 70 × 100 ≈ 21,43%.`},
+ {t:`Dung dịch sodium hydroxide (NaOH) 4M (D = 1,43 g/ml). Nồng độ phần trăm của dung dịch NaOH là 11,19%.`,a:1,e:`C% = C<sub>M</sub> × M ÷ (10 × D) = 4 × 40 ÷ (10 × 1,43) ≈ 11,19%.`}]}
+];
+const SA=[
+{q:`Cho một số nhận định sau:<br>a) Dung dịch <i>chưa bão hòa</i> là dung dịch không thể hòa tan thêm chất tan.<br>b) Chất tan là chất không thể tan trong dung môi.<br>c) Nồng độ mol là số mol chất đó tan có trong 1 lít dung dịch.<br>d) Nồng độ phần trăm là số gam chất đó tan trong 100 gam nước.<br>Có bao nhiêu nhận định <b><u>sai</u></b>?`,a:3,u:`nhận định`,e:`Sai: a (dung dịch chưa bão hòa vẫn hòa tan thêm được chất tan), b (chất tan là chất bị tan trong dung môi), d (nồng độ phần trăm là số gam chất tan trong 100 gam dung dịch). Chỉ có c đúng. Vậy có 3 nhận định sai.`},
+{q:`Cho các biến đổi sau:<br>a) Hai dung dịch đường và muối ăn có cùng khối lượng, cùng nồng độ phần trăm thì số mol đường và muối ăn bằng nhau.<br>b) Thể tích mol của các chất khí bất kì ở cùng điều kiện nhiệt độ và áp suất đều bằng nhau.<br>c) Nung nóng đá vôi (calcium carbonate) thu được vôi sống (calcium oxide) và khí carbon dioxide. Số chất là sản phẩm phản ứng là 2.<br>d) Khí Nitrogen nhẹ hơn khí Oxygen 7/8 lần.<br>Có bao nhiêu nhận định <b><u>đúng</u></b>?`,a:2,u:`nhận định`,e:`Đúng: b và c. a sai vì khối lượng chất tan bằng nhau nhưng khối lượng mol đường và muối khác nhau nên số mol khác nhau. b đúng (cùng điều kiện, 1 mol khí bất kì có cùng thể tích). c đúng: sản phẩm là calcium oxide và carbon dioxide. d sai: M O<sub>2</sub> ÷ M N<sub>2</sub> = 32 ÷ 28 = 8/7 nên nitrogen nhẹ hơn oxygen 8/7 lần (7/8 là tỉ khối của N<sub>2</sub> so với O<sub>2</sub>). Vậy có 2 nhận định đúng.`},
+{q:`Calcium carbonate có công thức hoá học là CaCO<sub>3</sub>. Khối lượng của 0,15 mol Calcium carbonate là bao nhiêu gam?`,a:15,u:`gam`,e:`M CaCO<sub>3</sub> = 40 + 12 + 3 × 16 = 100 g/mol. m = 0,15 × 100 = 15 gam.`},
+{q:`Than cháy tạo ra khí carbon dioxide (CO<sub>2</sub>) theo phương trình<br>Carbon + oxygen → Khí carbon dioxide<br>Khối lượng carbon đã cháy là 4,5 kg và khối lượng oxygen phản ứng là 12 kg. Khối lượng khí carbon dioxide tạo ra là bao nhiêu kilogam?`,a:16.5,u:`kg`,e:`Bảo toàn khối lượng: m carbon dioxide = 4,5 + 12 = 16,5 kg.`},
+{q:`Khối lượng H<sub>2</sub>O<sub>2</sub> có trong 30 g dung dịch nồng độ 3% là bao nhiêu gam?`,a:0.9,u:`gam`,e:`m H<sub>2</sub>O<sub>2</sub> = 30 × 3% = 0,9 gam.`},
+{q:`Khối lượng NaOH có trong 300 mL dung dịch nồng độ 0,15 M là bao nhiêu gam?`,a:1.8,u:`gam`,e:`n NaOH = 0,3 × 0,15 = 0,045 mol. m = 0,045 × 40 = 1,8 gam.`}
+];
+const ES=[
+{q:`a) Tính khối lượng của 0,15 mol H<sub>2</sub>O và 6,1975 lít khí CO<sub>2</sub> ở điều kiện chuẩn?<br>b) Tính thể tích ở điều kiện chuẩn của 0,1 mol O<sub>2</sub> và 4,4 gam khí CO<sub>2</sub>.`,note:``,sol:`<b>a)</b> m H<sub>2</sub>O = 0,15 × 18 = 2,7 gam.<br>n CO<sub>2</sub> = 6,1975 ÷ 24,79 = 0,25 mol, nên m CO<sub>2</sub> = 0,25 × 44 = 11 gam.<br><b>b)</b> V O<sub>2</sub> = 0,1 × 24,79 = 2,479 lít.<br>n CO<sub>2</sub> = 4,4 ÷ 44 = 0,1 mol, nên V CO<sub>2</sub> = 0,1 × 24,79 = 2,479 lít.<br>Thể tích của cả hai khí là 2,479 + 2,479 = 4,958 lít.`}
+];
+const SECS=[
+ {id:'mcq',title:'1. Trắc nghiệm nhiều lựa chọn',hint:'Chọn phương án trả lời đúng nhất.',chip:'Trắc nghiệm nhiều lựa chọn'},
+ {id:'tf',title:'2. Trắc nghiệm đúng sai',hint:'Mỗi câu có 4 ý. Chọn Đúng hoặc Sai cho từng ý.',chip:'Trắc nghiệm đúng sai'},
+ {id:'sa',title:'3. Trắc nghiệm trả lời ngắn',hint:'Ghi kết quả nhiều nhất 4 kí tự gồm số tự nhiên và dấu phẩy (nếu có).',chip:'Trắc nghiệm trả lời ngắn'},
+ {id:'es',title:'4. Tự luận',hint:'Tự viết lời giải ra nháp hoặc vào ô bên dưới. Phần này không tính điểm, lời giải mẫu hiện sau khi nộp. Câu 2 trong ảnh đề chưa có nội dung nên chưa đưa vào.',chip:'Tự luận'}
+];
+const LET=['A','B','C','D'],AB='abcd';
+const TF_ITEMS=TF.reduce((s,q)=>s+q.items.length,0);
+const TOTAL=MCQ.length+TF_ITEMS+SA.length;
+const $=s=>document.querySelector(s);
+
+let order=[],mc=[],tf=[],sa=[],es=[],submitted=false,typeFilter='all';
+function fresh(){mc=MCQ.map(()=>null);tf=TF.map(q=>q.items.map(()=>null));sa=SA.map(()=>'');es=ES.map(()=>'');}
+function shuffle(a){const r=a.slice();for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+function makeOrder(){const sh=$('#shuffle').checked;order=MCQ.map(q=>{const idx=q.o.map((_,i)=>i);return sh?shuffle(idx):idx;});}
+
+function parseNum(s){
+  s=String(s).replace(/[\s\u00a0]/g,'');
+  if(!s)return null;
+  if(/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');
+  s=s.replace(',','.');
+  if(!/^-?\d*\.?\d+$/.test(s))return null;
+  const n=Number(s);return isFinite(n)?n:null;
+}
+function saOk(i){const n=parseNum(sa[i]);if(n===null)return false;const a=SA[i].a;return Math.abs(n-a)<=Math.abs(a)*0.001;}
+function fmt(n){return String(n).replace('.',',').replace(/\B(?=(\d{3})+(?!\d)(?!,))/g,m=>m);}
+
+function build(){
+  const lock=submitted?' locked':'';
+  let h='';
+  // MCQ
+  h+=secHead('mcq')+MCQ.map((q,i)=>{
+    const a=mc[i];const cls=submitted?(a===null?'skip':a===q.a?'ok':'bad'):'';
+    const opts=order[i].map((oi,k)=>{
+      let c='opt';if(a===oi)c+=' sel';
+      if(submitted){if(oi===q.a)c+=' right';else if(oi===a)c+=' wrong';}
+      return `<label class="${c}"><input type="radio" name="m${i}" value="${oi}"${a===oi?' checked':''}${submitted?' disabled':''}><span class="key">${LET[k]}</span><span class="txt">${q.o[oi]}</span></label>`;
+    }).join('');
+    let fb='';
+    if(submitted){const key=LET[order[i].indexOf(q.a)];
+      fb=`<div class="fb">${cls==='ok'?'<strong>Đúng.</strong> ':cls==='bad'?`<strong>Sai.</strong> Đáp án đúng: <b>${key}</b>. `:`<strong>Chưa trả lời.</strong> Đáp án đúng: <b>${key}</b>. `}${q.e}</div>`;}
+    return `<article class="q ${cls}${lock}"><div class="no">Câu ${i+1}</div><p class="stem">${q.q}</p><div class="opts">${opts}</div>${fb}</article>`;
+  }).join('')+'</section>';
+  // TF
+  h+=secHead('tf')+TF.map((q,i)=>{
+    const items=q.items.map((it,k)=>{
+      const v=tf[i][k];const cls=submitted?(v===null?'skip':v===it.a?'ok':'bad'):'';
+      const btn=(val,label)=>{let c='yn';if(v===val)c+=' sel';
+        if(submitted){if(val===it.a)c+=' right';else if(v===val)c+=' wrong';}
+        return `<label class="${c}"><input type="radio" name="t${i}_${k}" value="${val}"${v===val?' checked':''}${submitted?' disabled':''}>${label}</label>`;};
+      const fb=submitted?`<div class="fb">${cls==='ok'?'<strong>Đúng.</strong> ':cls==='bad'?`<strong>Sai.</strong> Ý này là <b>${it.a?'Đúng':'Sai'}</b>. `:`<strong>Chưa trả lời.</strong> Ý này là <b>${it.a?'Đúng':'Sai'}</b>. `}${it.e}</div>`:'';
+      return `<div class="tf ${cls}"><div class="tft"><b>${AB[k]})</b> ${it.t}</div><div class="tfb">${btn(1,'Đúng')}${btn(0,'Sai')}</div>${fb}</div>`;
+    }).join('');
+    return `<article class="q${lock}"><div class="no">Câu ${i+1}</div><p class="stem">${q.q}</p><div class="tfs">${items}</div></article>`;
+  }).join('')+'</section>';
+  // SA
+  h+=secHead('sa')+SA.map((q,i)=>{
+    const cls=submitted?(sa[i].trim()===''?'skip':saOk(i)?'ok':'bad'):'';
+    let fb='';
+    if(submitted){const shown=fmt(q.a);
+      fb=`<div class="fb">${cls==='ok'?'<strong>Đúng.</strong> ':cls==='bad'?`<strong>Sai.</strong> Đáp án đúng: <b>${shown} ${q.u}</b>. `:`<strong>Chưa trả lời.</strong> Đáp án đúng: <b>${shown} ${q.u}</b>. `}${q.e}</div>`;}
+    return `<article class="q ${cls}${lock}"><div class="no">Câu ${i+1}</div><p class="stem">${q.q}</p><div class="ans"><input class="text" id="s${i}" data-sa="${i}" type="text" inputmode="decimal" maxlength="4" autocomplete="off" placeholder="Kết quả" value="${sa[i].replace(/"/g,'&quot;')}"${submitted?' disabled':''} aria-label="Kết quả câu ${i+1}"><span class="unit">${q.u}</span></div>${fb}</article>`;
+  }).join('')+'</section>';
+  // ES
+  h+=secHead('es')+ES.map((q,i)=>{
+    const sol=submitted?`<div class="fb"><strong>Lời giải mẫu.</strong><br>${q.sol}</div>`:'';
+    return `<article class="q${lock}"><div class="no">Câu ${i+1}</div><p class="stem">${q.q}</p>${q.note?`<p class="note">${q.note}</p>`:''}<textarea class="text" data-es="${i}" placeholder="Viết lời giải của bạn (không bắt buộc)"${submitted?' disabled':''} aria-label="Lời giải câu ${i+1}">${es[i].replace(/</g,'&lt;')}</textarea>${sol}</article>`;
+  }).join('')+'</section>';
+  $('#secs').innerHTML=h;
+  applyFilter();
+}
+function secHead(id){const s=SECS.find(x=>x.id===id);return `<section class="sec" data-sec="${id}"><h2>${s.title}</h2><p class="hint">${s.hint}</p>`;}
+function applyFilter(){
+  document.querySelectorAll('.sec').forEach(el=>{el.hidden=!(typeFilter==='all'||typeFilter===el.dataset.sec);});
+  document.querySelectorAll('#typeChips .fchip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===typeFilter?'true':'false'));
+}
+function buildChips(){
+  const cnt={mcq:MCQ.length,tf:TF.length,sa:SA.length,es:ES.length};
+  $('#typeChips').innerHTML=`<button type="button" class="fchip" data-t="all">Tất cả</button>`+SECS.map(s=>`<button type="button" class="fchip" data-t="${s.id}">${s.chip} (${cnt[s.id]})</button>`).join('');
+}
+function answered(){
+  return mc.filter(a=>a!==null).length+tf.reduce((s,r)=>s+r.filter(a=>a!==null).length,0)+sa.filter(s=>s.trim()!=='').length;
+}
+function grade(){
+  const r={mcq:0,tf:0,sa:0};
+  MCQ.forEach((q,i)=>{if(mc[i]===q.a)r.mcq++;});
+  TF.forEach((q,i)=>q.items.forEach((it,k)=>{if(tf[i][k]===it.a)r.tf++;}));
+  SA.forEach((q,i)=>{if(saOk(i))r.sa++;});
+  return r;
+}
+function updateStatus(){
+  if(submitted){const g=grade();const s=g.mcq+g.tf+g.sa;$('#status').textContent=`Score ${s} / ${TOTAL}`;$('#fill').style.width=(s/TOTAL*100)+'%';}
+  else{const n=answered();$('#status').textContent=`${n} / ${TOTAL} answered`;$('#fill').style.width=(n/TOTAL*100)+'%';}
+}
+function submit(){
+  const name=$('#name').value.trim();
+  if(!name){$('#nameErr').hidden=false;$('#name').focus();window.scrollTo({top:0,behavior:'smooth'});return;}
+  $('#nameErr').hidden=true;
+  submitted=true;
+  const g=grade(),s=g.mcq+g.tf+g.sa;
+  const safe=name.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  $('#summary').innerHTML=`<p class="who">Kết quả của ${safe}</p><div class="score">${s}<span> / ${TOTAL} điểm</span></div><p class="who" style="margin-top:6px">Quy đổi thang 10: <b>${(s/TOTAL*10).toFixed(2).replace('.',',')}</b>. Tự luận không tính điểm, hãy đối chiếu với lời giải mẫu.</p>
+  <div class="break"><div>Nhiều lựa chọn<b>${g.mcq} / ${MCQ.length}</b></div><div>Đúng sai (từng ý)<b>${g.tf} / ${TF_ITEMS}</b></div><div>Trả lời ngắn<b>${g.sa} / ${SA.length}</b></div></div>`;
+  $('#summary').hidden=false;
+  $('#go').textContent='Làm lại';
+  build();updateStatus();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function retry(){
+  submitted=false;fresh();makeOrder();
+  $('#summary').hidden=true;$('#go').textContent='Submit';
+  build();updateStatus();window.scrollTo({top:0,behavior:'smooth'});
+}
+
+$('#secs').addEventListener('change',e=>{
+  const t=e.target;if(submitted||t.type!=='radio')return;
+  if(t.name[0]==='m'){const i=+t.name.slice(1);mc[i]=+t.value;
+    t.closest('.opts').querySelectorAll('.opt').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));}
+  else{const [i,k]=t.name.slice(1).split('_').map(Number);tf[i][k]=+t.value;
+    t.closest('.tfb').querySelectorAll('.yn').forEach(l=>l.classList.toggle('sel',l.querySelector('input').checked));}
+  updateStatus();
+});
+$('#secs').addEventListener('input',e=>{
+  if(submitted)return;
+  if(e.target.dataset.sa!==undefined){sa[+e.target.dataset.sa]=e.target.value;updateStatus();}
+  else if(e.target.dataset.es!==undefined){es[+e.target.dataset.es]=e.target.value;}
+});
+$('#typeChips').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;typeFilter=b.dataset.t;applyFilter();});
+$('#go').addEventListener('click',()=>submitted?retry():submit());
+$('#name').addEventListener('input',()=>{$('#nameErr').hidden=true;});
+$('#shuffle').addEventListener('change',()=>{
+  try{localStorage.setItem('h8-shuffle',$('#shuffle').checked?'1':'0');}catch(_){}
+  if(!submitted){makeOrder();build();}
+});
+
+try{$('#shuffle').checked=localStorage.getItem('h8-shuffle')==='1';}catch(_){}
+fresh();makeOrder();buildChips();build();updateStatus();
+</script>
+
+</body></html>
